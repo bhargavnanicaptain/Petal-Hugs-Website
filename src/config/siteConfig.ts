@@ -57,7 +57,18 @@ export const siteConfig = {
   // anywhere else in the site.
   // ----------------------------------------------------------------------
   pricing: {
-    enabled: false,
+    enabled: true,
+  },
+
+  // ----------------------------------------------------------------------
+  // UPI PAYMENT DETAILS
+  // Used to generate the "Scan to Pay" QR code at checkout. No backend —
+  // the QR is just a standard UPI deep link with the cart total filled in.
+  // Change `upiId` here any time your UPI ID changes; nothing else to edit.
+  // ----------------------------------------------------------------------
+  payment: {
+    upiId: "8074588232-3@ybl",
+    payeeName: "Petal Hugs",
   },
 
   // Delivery is still being decided (online ordering flow not finalized).

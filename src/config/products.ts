@@ -74,6 +74,7 @@ export const products: Product[] = [
       "A timeless handmade bouquet crafted with soft velvet blooms, wrapped elegantly and finished with a satin ribbon — a statement gift for any occasion.",
     customizable: true,
     customizationNote: "Colors and wrap style can be customized, subject to availability.",
+    price: 299,
   },
   {
     id: "yellow-velvet-lily-stem",
@@ -84,6 +85,7 @@ export const products: Product[] = [
       "A single handcrafted lily stem in soft buttery yellow — a delicate gift on its own or a lovely addition to any arrangement.",
     customizable: true,
     customizationNote: "Available in other colors on request, subject to availability.",
+    price: 60,
   },
   {
     id: "rainbow-individual-flower-set",
@@ -94,6 +96,7 @@ export const products: Product[] = [
       "A vibrant set of individual handmade flower heads in a full spectrum of colors, each finished with a delicate pearl center.",
     customizable: true,
     customizationNote: "Mix and match your own color set, subject to availability.",
+    price: 120,
   },
   {
     id: "potted-pink-lily-pair",
@@ -103,6 +106,7 @@ export const products: Product[] = [
     description:
       "Two charming velvet blooms nestled in handwoven mini pots — a sweet decorative piece for a desk, shelf, or gifting table.",
     customizable: true,
+    price: 180,
   },
   {
     id: "velvet-sunflower-stem",
@@ -116,6 +120,7 @@ export const products: Product[] = [
       "A cheerful full-bloom velvet sunflower on a soft wrapped stem — a bright, sunny gift on its own or as the centerpiece of a bouquet.",
     customizable: true,
     isNewArrival: true,
+    price: 70,
   },
   {
     id: "red-rose-greeting-card",
@@ -126,6 +131,7 @@ export const products: Product[] = [
       "A handcrafted red velvet rose mounted on a mint floral bookmark card, tied with a satin ribbon — a ready-to-gift surprise that doubles as a keepsake.",
     customizable: true,
     customizationNote: "Card design and flower color can be personalized.",
+    price: 120,
   },
   {
     id: "wrapped-lily-trio-bouquet",
@@ -137,6 +143,7 @@ export const products: Product[] = [
     customizable: true,
     customizationNote: "Colors and flower choice can be customized, subject to availability.",
     isNewArrival: true,
+    price: 150,
   },
   {
     id: "wrapped-sunflower-daisy-bouquet",
@@ -147,6 +154,7 @@ export const products: Product[] = [
       "Handmade sunflowers and daisies wrapped in kraft paper and finished with a satin ribbon — a warm, sunny bouquet ready to gift.",
     customizable: true,
     isNewArrival: true,
+    price: 180,
   },
   {
     id: "mini-potted-flower-collection",
@@ -158,6 +166,7 @@ export const products: Product[] = [
     customizable: true,
     customizationNote: "Choose your flower type, pot trim, and color, subject to availability.",
     isNewArrival: true,
+    price: 180,
   },
   {
     id: "purple-blossom-greeting-card",
@@ -168,6 +177,7 @@ export const products: Product[] = [
       "A single oversized purple velvet blossom with pearl stamens, presented on a best-wishes greeting card tied with a satin bow.",
     customizable: true,
     customizationNote: "Card message and flower color can be personalized.",
+    price: 150,
   },
   {
     id: "keychain-bunch-multicolor",
@@ -177,6 +187,7 @@ export const products: Product[] = [
     description:
       "A cheerful cluster of handmade flower keychains in bold blues, reds, and purples — colorful companions for your keys or bag.",
     customizable: true,
+    price: 180,
   },
   {
     id: "daisy-starflower-keychain-duo",
@@ -186,6 +197,7 @@ export const products: Product[] = [
     description:
       "A sky-blue daisy paired with a golden five-petal starflower — a sweet duo of handmade keychains.",
     customizable: true,
+    price: 80,
   },
   {
     id: "pastel-petal-keychain-set",
@@ -195,6 +207,7 @@ export const products: Product[] = [
     description:
       "A set of four handmade flower keychains in soft blues, pinks, and grey tones.",
     customizable: true,
+    price: 120,
   },
   {
     id: "garden-bloom-keychain-set",
@@ -204,6 +217,7 @@ export const products: Product[] = [
     description:
       "A lively set of four flower keychains — blue, sunflower yellow, red, and purple — each with its own handcrafted character.",
     customizable: true,
+    price: 130,
   },
 ];
 

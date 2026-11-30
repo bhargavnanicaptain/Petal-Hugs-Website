@@ -9,12 +9,15 @@ import WhyChooseUs from "./components/WhyChooseUs";
 import Gallery from "./components/Gallery";
 import ContactSection from "./components/ContactSection";
 import Footer from "./components/Footer";
+import CartDrawer from "./components/CartDrawer";
+import CheckoutModal from "./components/CheckoutModal";
+import { CartProvider } from "./context/CartContext";
 
 export default function App() {
   const [introDone, setIntroDone] = useState(!shouldShowIntro());
 
   return (
-    <>
+    <CartProvider>
       <CurtainReveal onDone={() => setIntroDone(true)} />
 
       <AnimatePresence>
@@ -37,6 +40,9 @@ export default function App() {
           </motion.div>
         )}
       </AnimatePresence>
-    </>
+
+      <CartDrawer />
+      <CheckoutModal />
+    </CartProvider>
   );
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { siteConfig } from "../config/siteConfig";
+import { useCart } from "../context/CartContext";
 
 const NAV_LINKS = [
   { label: "Home", href: "#home" },
@@ -13,6 +14,7 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { totalCount, openDrawer } = useCart();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -69,14 +71,37 @@ export default function Navbar() {
           ))}
         </div>
 
-        <button
-          type="button"
-          className="md:hidden relative z-10 -mr-2 p-2.5 text-maroon touch-manipulation"
-          onClick={() => setMenuOpen((o) => !o)}
-          aria-label="Toggle menu"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-        >
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={openDrawer}
+            aria-label={`Open cart${totalCount > 0 ? `, ${totalCount} items` : ""}`}
+            className="relative p-2.5 text-maroon touch-manipulation"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M3 3h2l.4 2M7 13h10l3-7H6.4M7 13L5.4 5M7 13l-1.7 3.4A1 1 0 0 0 6.2 18H17M9 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM18 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            {totalCount > 0 && (
+              <span className="absolute top-0 right-0 min-w-[18px] h-[18px] px-1 rounded-full bg-gold text-cream text-[10px] font-semibold flex items-center justify-center">
+                {totalCount}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            className="md:hidden relative z-10 -mr-2 p-2.5 text-maroon touch-manipulation"
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+          >
           <svg
             width="26"
             height="26"
@@ -100,7 +125,8 @@ export default function Navbar() {
               />
             )}
           </svg>
-        </button>
+          </button>
+        </div>
       </nav>
 
       <AnimatePresence>

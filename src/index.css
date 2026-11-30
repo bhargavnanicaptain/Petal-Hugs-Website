@@ -87,3 +87,22 @@
     radial-gradient(circle at 80% 0%, rgba(227, 214, 240, 0.3), transparent 45%),
     radial-gradient(circle at 50% 100%, rgba(207, 227, 212, 0.25), transparent 50%);
 }
+
+/* Printable receipt: when the customer clicks "Print / Save as PDF" on the
+   checkout receipt, hide everything else on the page and show only the
+   receipt itself. No extra library needed — just the browser's own print. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-receipt,
+  .printable-receipt * {
+    visibility: visible;
+  }
+  .printable-receipt {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}

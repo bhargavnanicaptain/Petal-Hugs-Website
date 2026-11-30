@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import type { Product } from "../config/products";
 import { siteConfig } from "../config/siteConfig";
+import { useCart } from "../context/CartContext";
 
 interface ProductCardProps {
   product: Product;
@@ -9,6 +10,8 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, onOpen, index = 0 }: ProductCardProps) {
+  const { addItem } = useCart();
+
   return (
     <motion.button
       onClick={() => onOpen(product)}
@@ -40,9 +43,33 @@ export default function ProductCard({ product, onOpen, index = 0 }: ProductCardP
       <div className="p-4">
         <h3 className="font-display text-lg text-maroon mb-1">{product.name}</h3>
         <p className="text-maroon/60 text-sm line-clamp-2">{product.description}</p>
-        {siteConfig.pricing.enabled && product.price && (
-          <p className="text-maroon font-semibold mt-2">₹{product.price}</p>
-        )}
+        <div className="flex items-center justify-between mt-2">
+          {siteConfig.pricing.enabled && product.price ? (
+            <p className="text-maroon font-semibold">₹{product.price}</p>
+          ) : (
+            <span />
+          )}
+          {siteConfig.pricing.enabled && product.price && (
+            <span
+              role="button"
+              tabIndex={0}
+              onClick={(e) => {
+                e.stopPropagation();
+                addItem(product, 1);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.stopPropagation();
+                  addItem(product, 1);
+                }
+              }}
+              aria-label={`Add ${product.name} to cart`}
+              className="text-xs font-semibold px-3 py-1.5 rounded-full bg-maroon text-cream hover:bg-maroon-dark transition-colors"
+            >
+              + Cart
+            </span>
+          )}
+        </div>
         <span className="inline-block mt-3 text-xs font-semibold text-gold tracking-wide uppercase">
           View details →
         </span>

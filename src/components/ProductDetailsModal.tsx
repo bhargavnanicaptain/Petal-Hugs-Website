@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Product } from "../config/products";
 import { siteConfig } from "../config/siteConfig";
 import { whatsappEnquiryLink, instagramEnquiryLink } from "../utils/enquiry";
+import { useCart } from "../context/CartContext";
 
 interface ProductDetailsModalProps {
   product: Product | null;
@@ -14,8 +15,22 @@ export default function ProductDetailsModal({
   onClose,
 }: ProductDetailsModalProps) {
   const [activeImage, setActiveImage] = useState(0);
+  const [qty, setQty] = useState(1);
+  const [added, setAdded] = useState(false);
+  const { addItem } = useCart();
+
+  useEffect(() => {
+    setQty(1);
+    setAdded(false);
+  }, [product]);
 
   if (!product) return null;
+
+  function handleAddToCart() {
+    if (!product) return;
+    addItem(product, qty);
+    setAdded(true);
+  }
 
   return (
     <AnimatePresence>
@@ -103,7 +118,45 @@ export default function ProductDetailsModal({
                 </p>
               )}
 
+              {siteConfig.pricing.enabled && product.price && (
+                <div className="flex items-center gap-4 mb-5">
+                  <span className="text-sm text-maroon/70 font-medium">
+                    Quantity
+                  </span>
+                  <div className="flex items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setQty((q) => Math.max(1, q - 1))}
+                      aria-label="Decrease quantity"
+                      className="w-8 h-8 rounded-full bg-blush/50 text-maroon flex items-center justify-center hover:bg-blush transition-colors"
+                    >
+                      −
+                    </button>
+                    <span className="text-maroon font-semibold w-6 text-center">
+                      {qty}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setQty((q) => q + 1)}
+                      aria-label="Increase quantity"
+                      className="w-8 h-8 rounded-full bg-blush/50 text-maroon flex items-center justify-center hover:bg-blush transition-colors"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              )}
+
               <div className="flex flex-col sm:flex-row gap-3">
+                {siteConfig.pricing.enabled && product.price && (
+                  <button
+                    type="button"
+                    onClick={handleAddToCart}
+                    className="flex-1 flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-maroon text-cream font-medium shadow-md hover:shadow-lg hover:bg-maroon-dark hover:-translate-y-0.5 transition-all"
+                  >
+                    {added ? "✓ Added to Cart" : "🛒 Add to Cart"}
+                  </button>
+                )}
                 <a
                   href={whatsappEnquiryLink(product.name)}
                   target="_blank"

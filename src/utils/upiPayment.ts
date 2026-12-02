@@ -1,10 +1,7 @@
 
 import { paymentConfig } from "../config/payment";
 
-export function createUpiLink(
-  amount: number,
-  orderId: string
-) {
+export function createUpiLink(amount: number, orderId: string) {
   const params = new URLSearchParams({
     pa: paymentConfig.upiId,
     pn: paymentConfig.merchantName,

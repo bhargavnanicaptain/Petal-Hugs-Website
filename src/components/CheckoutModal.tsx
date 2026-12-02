@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useCart, type CartItem } from "../context/CartContext";
@@ -32,7 +33,9 @@ const DRAFT_KEY = "petalhugs_checkout_draft";
 function loadDraft(): CustomerDetails {
   try {
     const raw = window.sessionStorage.getItem(DRAFT_KEY);
+
     if (!raw) return EMPTY_CUSTOMER;
+
     return { ...EMPTY_CUSTOMER, ...JSON.parse(raw) };
   } catch {
     return EMPTY_CUSTOMER;
@@ -41,18 +44,29 @@ function loadDraft(): CustomerDetails {
 
 function saveDraft(customer: CustomerDetails) {
   try {
-    window.sessionStorage.setItem(DRAFT_KEY, JSON.stringify(customer));
+    window.sessionStorage.setItem(
+      DRAFT_KEY,
+      JSON.stringify(customer)
+    );
   } catch {
-    // Saving the draft is optional.
+    // Draft storage is optional.
   }
 }
 
 export default function CheckoutModal() {
-  const { items, totalPrice, isCheckoutOpen, closeCheckout, clearCart } =
-    useCart();
+  const {
+    items,
+    totalPrice,
+    isCheckoutOpen,
+    closeCheckout,
+    clearCart,
+  } = useCart();
 
   const [step, setStep] = useState<Step>("details");
-  const [snapshot, setSnapshot] = useState<OrderSnapshot | null>(null);
+
+  const [snapshot, setSnapshot] =
+    useState<OrderSnapshot | null>(null);
+
   const [customer, setCustomer] =
     useState<CustomerDetails>(EMPTY_CUSTOMER);
 
@@ -60,7 +74,9 @@ export default function CheckoutModal() {
     Partial<Record<keyof CustomerDetails, string>>
   >({});
 
-  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
+  const [qrDataUrl, setQrDataUrl] =
+    useState<string | null>(null);
+
   const [qrError, setQrError] = useState(false);
 
   // Generate the UPI application payment link.
@@ -68,7 +84,7 @@ export default function CheckoutModal() {
     ? createUpiLink(snapshot.total, snapshot.orderId)
     : "";
 
-  // Create the order snapshot when checkout opens.
+  // Create a stable order snapshot when checkout opens.
   useEffect(() => {
     if (isCheckoutOpen && !snapshot) {
       const orderId = generateOrderId();
@@ -89,7 +105,7 @@ export default function CheckoutModal() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isCheckoutOpen]);
 
-  // Generate QR code when the payment screen opens.
+  // Generate the QR code when the payment screen opens.
   useEffect(() => {
     if (step !== "pay" || !snapshot) return;
 
@@ -100,10 +116,14 @@ export default function CheckoutModal() {
 
     buildUpiQrDataUrl(snapshot.total, snapshot.orderId)
       .then((url) => {
-        if (!cancelled) setQrDataUrl(url);
+        if (!cancelled) {
+          setQrDataUrl(url);
+        }
       })
       .catch(() => {
-        if (!cancelled) setQrError(true);
+        if (!cancelled) {
+          setQrError(true);
+        }
       });
 
     return () => {
@@ -123,8 +143,14 @@ export default function CheckoutModal() {
     }, 300);
   }
 
-  function updateField(field: keyof CustomerDetails, value: string) {
-    const next = { ...customer, [field]: value };
+  function updateField(
+    field: keyof CustomerDetails,
+    value: string
+  ) {
+    const next = {
+      ...customer,
+      [field]: value,
+    };
 
     setCustomer(next);
     saveDraft(next);
@@ -142,11 +168,13 @@ export default function CheckoutModal() {
     const digits = customer.phone.replace(/\D/g, "");
 
     if (digits.length < 10) {
-      nextErrors.phone = "Enter a valid 10-digit phone number.";
+      nextErrors.phone =
+        "Enter a valid 10-digit phone number.";
     }
 
     if (!customer.address.trim()) {
-      nextErrors.address = "Please enter your delivery address.";
+      nextErrors.address =
+        "Please enter your delivery address.";
     }
 
     if (
@@ -203,7 +231,7 @@ export default function CheckoutModal() {
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
             transition={{ duration: 0.3 }}
           >
-            {/* CUSTOMER DELIVERY DETAILS */}
+            {/* DELIVERY DETAILS */}
             {step === "details" && (
               <div className="p-6 sm:p-8">
                 <div className="flex items-center justify-between mb-5">
@@ -224,7 +252,11 @@ export default function CheckoutModal() {
                 <div className="bg-cream rounded-2xl p-4 mb-5 max-h-36 overflow-y-auto">
                   <p className="text-xs uppercase tracking-wide text-maroon/50 font-semibold mb-2">
                     Your Order (
-                    {snapshot.items.reduce((s, i) => s + i.qty, 0)} items)
+                    {snapshot.items.reduce(
+                      (s, i) => s + i.qty,
+                      0
+                    )}{" "}
+                    items)
                   </p>
 
                   {snapshot.items.map((item) => (
@@ -235,7 +267,10 @@ export default function CheckoutModal() {
                       <span>
                         {item.name} x{item.qty}
                       </span>
-                      <span>₹{item.price * item.qty}</span>
+
+                      <span>
+                        ₹{(item.price * item.qty).toFixed(2)}
+                      </span>
                     </div>
                   ))}
 
@@ -373,7 +408,7 @@ export default function CheckoutModal() {
               </div>
             )}
 
-            {/* UPI PAYMENT SCREEN */}
+            {/* PAYMENT SCREEN */}
             {step === "pay" && (
               <div className="p-6 sm:p-8">
                 <div className="flex items-center justify-between mb-5">
@@ -415,7 +450,10 @@ export default function CheckoutModal() {
                       <span>
                         {item.name} x{item.qty}
                       </span>
-                      <span>₹{item.price * item.qty}</span>
+
+                      <span>
+                        ₹{(item.price * item.qty).toFixed(2)}
+                      </span>
                     </div>
                   ))}
 
@@ -425,12 +463,13 @@ export default function CheckoutModal() {
                   </div>
                 </div>
 
-                {/* UPI QR CODE */}
+                {/* QR CODE */}
                 <div className="flex flex-col items-center mb-4">
                   {qrError ? (
                     <p className="text-sm text-maroon/60 text-center">
-                      Couldn't generate the QR code. You can still pay
-                      directly to UPI ID:{" "}
+                      Couldn't generate the QR code. You can still
+                      use the Pay Now button or pay directly to UPI
+                      ID:{" "}
                       <span className="font-medium">
                         {siteConfig.payment.upiId}
                       </span>
@@ -444,8 +483,8 @@ export default function CheckoutModal() {
                       />
 
                       <p className="text-xs text-maroon/60 mt-3 text-center">
-                        Scan with Google Pay, PhonePe, Paytm, or any
-                        compatible UPI app.
+                        Scan with Google Pay, PhonePe, Paytm, or
+                        any compatible UPI app.
                         <br />
                         UPI ID: {siteConfig.payment.upiId}
                       </p>
@@ -455,7 +494,7 @@ export default function CheckoutModal() {
                   )}
                 </div>
 
-                {/* NEW UPI APPLICATION PAYMENT BUTTON */}
+                {/* PAY NOW WITH UPI APPLICATIONS */}
                 <a
                   href={upiPaymentLink}
                   aria-label="Pay using a UPI application"
@@ -468,11 +507,11 @@ export default function CheckoutModal() {
                 </a>
 
                 <p className="text-xs text-maroon/50 text-center mb-4">
-                  Opens a compatible UPI payment app on your device.
-                  You can also scan the QR code above.
+                  Opens a compatible UPI payment application on
+                  your device. You can also scan the QR code above.
                 </p>
 
-                {/* WHATSAPP ORDER NOTIFICATION */}
+                {/* WHATSAPP NOTIFICATION */}
                 <button
                   type="button"
                   onClick={handlePaid}
@@ -482,9 +521,9 @@ export default function CheckoutModal() {
                 </button>
 
                 <p className="text-xs text-maroon/50 text-center">
-                  This sends your order and delivery details to Petal
-                  Hugs on WhatsApp. Payment will remain pending until
-                  the owner verifies it.
+                  This prepares your order and delivery details
+                  for WhatsApp. Payment remains pending until
+                  independently verified by the owner.
                 </p>
               </div>
             )}
@@ -526,6 +565,7 @@ export default function CheckoutModal() {
 
                   <div className="text-sm text-maroon/70 mb-1 flex justify-between">
                     <span>Order ID</span>
+
                     <span className="font-medium text-maroon">
                       {snapshot.orderId}
                     </span>
@@ -533,6 +573,7 @@ export default function CheckoutModal() {
 
                   <div className="text-sm text-maroon/70 mb-4 flex justify-between">
                     <span>Date</span>
+
                     <span className="font-medium text-maroon">
                       {snapshot.timestamp}
                     </span>
@@ -575,28 +616,32 @@ export default function CheckoutModal() {
                           {item.name} x{item.qty} (₹{item.price} each)
                         </span>
 
-                        <span>₹{item.price * item.qty}</span>
+                        <span>
+                          ₹{(item.price * item.qty).toFixed(2)}
+                        </span>
                       </div>
                     ))}
                   </div>
 
                   <div className="flex justify-between text-maroon font-semibold pt-3 mt-3 border-t border-blush/50 text-base">
                     <span>Total Amount</span>
+
                     <span>₹{snapshot.total.toFixed(2)}</span>
                   </div>
 
                   <div className="flex justify-between text-sm text-maroon/70 mt-2">
                     <span>Payment Status</span>
+
                     <span className="font-semibold text-amber-700">
                       Pending Verification
                     </span>
                   </div>
 
                   <p className="text-xs text-maroon/60 text-center mt-5">
-                    Thank you for shopping with Petal Hugs! Your order
-                    details have been prepared for WhatsApp notification.
-                    The owner will verify your payment and confirm your
-                    order.
+                    Thank you for shopping with Petal Hugs!
+                    Your order details have been prepared for
+                    WhatsApp notification. The owner will verify
+                    your payment and confirm your order.
                   </p>
                 </div>
 

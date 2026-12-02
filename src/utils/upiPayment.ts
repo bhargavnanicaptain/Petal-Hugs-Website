@@ -1,22 +1,13 @@
 
-import { paymentConfig } from "../config/payment";
+import { buildUpiLink } from "./upi";
 
-export function createUpiLink(amount: number, orderId: string) {
-  const params = {
-    pa: paymentConfig.upiId,
-    pn: paymentConfig.merchantName,
-    tr: orderId,
-    tn: `Petal Hugs Order ${orderId}`,
-    am: amount.toFixed(2),
-    cu: paymentConfig.currency,
-  };
-
-  const query = Object.entries(params)
-    .map(
-      ([key, value]) =>
-        `${key}=${encodeURIComponent(value)}`
-    )
-    .join("&");
-
-  return `upi://pay?${query}`;
+/**
+ * Creates the same UPI payment link used by the working QR code.
+ * This keeps the payee name, UPI ID, amount and payment note identical.
+ */
+export function createUpiLink(
+  amount: number,
+  orderId: string
+): string {
+  return buildUpiLink(amount, orderId);
 }

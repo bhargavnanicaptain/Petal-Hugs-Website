@@ -1,6 +1,14 @@
 import { siteConfig } from "../config/siteConfig";
 import type { CartItem } from "../context/CartContext";
 
+export interface CustomerDetails {
+  name: string;
+  phone: string;
+  address: string;
+  pincode: string;
+  notes: string;
+}
+
 /**
  * Generates a short human-friendly order ID, e.g. "PH-261130-4821".
  * Not a database ID (there's no backend/database) — just a stable
@@ -17,13 +25,15 @@ export function generateOrderId(): string {
 
 /**
  * Builds the WhatsApp message sent to Petal Hugs once the customer has
- * paid via the UPI QR code — lists every item, quantity, and the total,
- * so the order details and the payment confirmation travel together.
+ * paid via the UPI QR code — lists every item, quantity, the total, and
+ * the customer's delivery details, so everything needed to pack and ship
+ * the order travels together in one message.
  */
 export function buildOrderWhatsAppMessage(
   items: CartItem[],
   total: number,
-  orderId: string
+  orderId: string,
+  customer: CustomerDetails
 ): string {
   const lines = items.map(
     (item) => `• ${item.name} x${item.qty} — ₹${item.price * item.qty}`
@@ -36,16 +46,23 @@ export function buildOrderWhatsAppMessage(
     ``,
     `Total Paid: ₹${total}`,
     ``,
-    `Please confirm you've received the payment and let me know the delivery details. Thank you! 🌸`,
+    `Deliver to:`,
+    `${customer.name}`,
+    `${customer.phone}`,
+    `${customer.address}${customer.pincode ? ` - ${customer.pincode}` : ""}`,
+    ...(customer.notes ? [`Note: ${customer.notes}`] : []),
+    ``,
+    `Please confirm you've received the payment and let me know once it ships. Thank you! 🌸`,
   ].join("\n");
 }
 
 export function buildOrderWhatsAppLink(
   items: CartItem[],
   total: number,
-  orderId: string
+  orderId: string,
+  customer: CustomerDetails
 ): string {
-  const message = buildOrderWhatsAppMessage(items, total, orderId);
+  const message = buildOrderWhatsAppMessage(items, total, orderId, customer);
   return `${siteConfig.contact.whatsapp.link}?text=${encodeURIComponent(
     message
   )}`;
